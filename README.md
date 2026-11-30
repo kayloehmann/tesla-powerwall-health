@@ -1,6 +1,6 @@
 # Tesla Powerwall Health for Home Assistant (HACS)
 
-[![Validate](https://github.com/kayloehmann/tesla-powerwall-health/actions/workflows/validate.yml/badge.svg)](https://github.com/kayloehmann/tesla-powerwall-health/actions/workflows/validate.yml)
+[Gitea Actions CI](https://gitea.loehmann.synology.me/kay/tesla-powerwall-health/actions)
 
 A HACS-installable custom integration that monitors **Tesla Powerwall battery
 health** through the Tesla Gateway 2's local API — no cloud account, no

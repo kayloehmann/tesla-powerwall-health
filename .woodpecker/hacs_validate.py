@@ -50,6 +50,7 @@ def validate_repository_metadata() -> None:
     owner, name = (urllib.parse.quote(part, safe="") for part in REPOSITORY.split("/", 1))
     metadata = get_json(f"{GITEA_API_URL}/repos/{owner}/{name}")
     checks = {
+        "repository is private": metadata.get("private") is False,
         "repository is archived": not metadata.get("archived", False),
         "repository has no description": bool(metadata.get("description")),
         "repository issues are disabled": bool(metadata.get("has_issues")),
@@ -71,17 +72,22 @@ def validate_license() -> None:
 
 
 def main() -> None:
-    manifests = sorted((ROOT / "custom_components").glob("*/manifest.json"))
-    if len(manifests) != 1:
-        raise RuntimeError(f"expected one integration manifest, found {len(manifests)}")
-
-    manifest_path = manifests[0]
-    manifest = load_json(manifest_path)
     hacs_manifest = load_json(ROOT / "hacs.json")
-    if manifest.get("domain") != manifest_path.parent.name:
-        raise RuntimeError("integration domain does not match its directory name")
-
     validate_schema("hacs.json", hacs_manifest, HACS_MANIFEST_JSON_SCHEMA)
+    if hacs_manifest.get("zip_release") and not hacs_manifest.get("filename"):
+        raise RuntimeError("hacs.json: zip_release requires filename")
+
+    if hacs_manifest.get("content_in_root"):
+        manifest_path = ROOT / "manifest.json"
+    else:
+        manifests = sorted((ROOT / "custom_components").glob("*/manifest.json"))
+        if len(manifests) != 1:
+            raise RuntimeError(f"expected one integration manifest, found {len(manifests)}")
+        manifest_path = manifests[0]
+
+    manifest = load_json(manifest_path)
+    if manifest_path.parent != ROOT and manifest.get("domain") != manifest_path.parent.name:
+        raise RuntimeError("integration domain does not match its directory name")
     validate_schema("manifest.json", manifest, INTEGRATION_MANIFEST_JSON_SCHEMA)
     if "categories" in manifest:
         validate_schema(

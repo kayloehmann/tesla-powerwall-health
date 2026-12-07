@@ -33,7 +33,7 @@ jobs:
 
       - name: Compile Python and check JSON
         if: github.event_name == 'push' || github.event_name == 'pull_request'
-        uses: docker://python:3.13.9-alpine@sha256:e5fa639e49b85986c4481e28faa2564b45aa8021413f31026c3856e5911618b1
+        uses: docker://python:3.15.2-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
         with:
           entrypoint: /bin/sh
           args: >-

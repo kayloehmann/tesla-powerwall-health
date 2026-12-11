@@ -42,7 +42,7 @@ jobs:
 
       # Hassfest and HACS publish only linux/amd64. The Mac Studio backend emulates them.
       - name: Run Hassfest
-        uses: docker://ghcr.io/home-assistant/hassfest@sha256:e1887c3749b4819ee4987ceb7b3e553758387f902f2aa75d977e3002bdb94965
+        uses: docker://ghcr.io/home-assistant/hassfest@sha256:64b49931106a5012aff1e03d71538719be496eec2805356a1153b876634b273c
 
       - name: Validate the checked-out integration with HACS
         uses: docker://ghcr.io/hacs/action:main@sha256:cd00fe11ceb74bd469c8511c32d37020c6bb42542d42d37a75be0878c28912a1

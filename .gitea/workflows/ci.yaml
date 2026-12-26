@@ -40,12 +40,11 @@ jobs:
             -ec 'python -m compileall -q custom_components
             && python -c "import json, pathlib; [json.loads(path.read_text()) for path in pathlib.Path(\".\").rglob(\"*.json\")]"'
 
-      # Hassfest and HACS publish only linux/amd64. The Mac Studio backend emulates them.
       - name: Run Hassfest
-        uses: docker://ghcr.io/home-assistant/hassfest@sha256:64b49931106a5012aff1e03d71538719be496eec2805356a1153b876634b273c
+        uses: docker://localhost/hassfest-arm:2026.12.2
 
       - name: Validate the checked-out integration with HACS
-        uses: docker://ghcr.io/hacs/action:main@sha256:cd00fe11ceb74bd469c8511c32d37020c6bb42542d42d37a75be0878c28912a1
+        uses: docker://localhost/hacs-arm:79c9f2a
         env:
           CI_REPO: ${{ github.repository }}
         with:
